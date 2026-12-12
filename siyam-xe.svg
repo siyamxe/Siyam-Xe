@@ -5,8 +5,8 @@
 <g transform="translate(0,103)"><g id="xe-mark">
 <path id="e-bar-top" fill="#FFFFFF" d="M278,57 L324,10 L432,10 L386,57 Z"/>
 <path id="e-bar-middle" fill="#FFFFFF" d="M213.6,125.5 L253.6,90.5 L394,90.5 L348,130.5 L255.6,130.5 Z"/>
-<path id="e-bar-bottom" fill="#FFFFFF" d="M178,156 L206,133 L261,164 L436,164 L382,214 L245,214 L178,156 Z"/>
-<path id="x-teal" fill="#04A2A1" d="M6,12 L98,12 L170,72 L238,14 C255,8 270,0 292,0 L438,0 L432,10 L332,10 L104,206 Q92,214 78,214 L0,214 L124,108 Z"/>
+<path id="e-bar-bottom" fill="#FFFFFF" d="M178,156 L206,133 L239,152 Q261,164 292,164 L436,164 L382,214 L275,214 Q245,214 226,197 L178,156 Z"/>
+<path id="x-teal" fill="#04A2A1" d="M6,12 L98,12 L170,72 L205,42 C235,16 260,0 300,0 L438,0 L432,10 L362,10 Q332,10 305,34 L104,206 Q92,214 78,214 L0,214 L124,108 Z"/>
 </g></g>
 <path id="divider" fill="#FFFFFF" d="M600,108 L605,108 L605,312 L600,312 Z"/>
 <g transform="translate(690,175)"><g id="wordmark">
@@ -22,8 +22,8 @@
 <g transform="translate(1500,137) scale(0.681818)"><g id="xe-mark-icon">
 <path id="e-bar-top" fill="#FFFFFF" d="M278,57 L324,10 L432,10 L386,57 Z"/>
 <path id="e-bar-middle" fill="#FFFFFF" d="M213.6,125.5 L253.6,90.5 L394,90.5 L348,130.5 L255.6,130.5 Z"/>
-<path id="e-bar-bottom" fill="#FFFFFF" d="M178,156 L206,133 L261,164 L436,164 L382,214 L245,214 L178,156 Z"/>
-<path id="x-teal" fill="#04A2A1" d="M6,12 L98,12 L170,72 L238,14 C255,8 270,0 292,0 L438,0 L432,10 L332,10 L104,206 Q92,214 78,214 L0,214 L124,108 Z"/>
+<path id="e-bar-bottom" fill="#FFFFFF" d="M178,156 L206,133 L239,152 Q261,164 292,164 L436,164 L382,214 L275,214 Q245,214 226,197 L178,156 Z"/>
+<path id="x-teal" fill="#04A2A1" d="M6,12 L98,12 L170,72 L205,42 C235,16 260,0 300,0 L438,0 L432,10 L362,10 Q332,10 305,34 L104,206 Q92,214 78,214 L0,214 L124,108 Z"/>
 </g></g></g>
 </g>
 </svg>
