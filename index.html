@@ -149,11 +149,16 @@
   .hero-meta .pill b{color:var(--ink);font-weight:600}
 
   /* 3D cube */
-  .cube-stage{position:relative;height:420px;display:flex;align-items:center;justify-content:center;perspective:1200px;perspective-origin:50% 42%}
+  .cube-stage{position:relative;height:420px;display:flex;align-items:center;justify-content:center;perspective:1200px;perspective-origin:50% 42%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  .cube-stage.dragging{cursor:grabbing}
   .cube-stage::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(24,104,242,.20),rgba(145,28,237,.10) 45%,transparent 68%);filter:blur(6px);pointer-events:none}
   @media(max-width:960px){.cube-stage{height:340px}.cube-stage::before{width:260px;height:260px}}
-  .cube-tilt{transform-style:preserve-3d;transition:transform .35s ease-out}
-  .cube{position:relative;width:190px;height:190px;transform-style:preserve-3d;animation:cubeSpin 22s linear infinite;will-change:transform}
+  .cube-tilt{transform-style:preserve-3d;pointer-events:none}
+  .cube{position:relative;width:190px;height:190px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-28deg);will-change:transform;pointer-events:none}
+  .cube-hint{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.4px;color:var(--ink-subtle);background:rgba(21,24,30,.72);border:1px solid var(--hairline);border-radius:9999px;padding:6px 12px;pointer-events:none;white-space:nowrap;transition:opacity .4s ease}
+  .cube-hint svg{flex:0 0 auto;opacity:.85}
+  .cube-stage.dragging .cube-hint,.cube-stage.has-dragged .cube-hint{opacity:0}
+  @media(max-width:960px){.cube-hint{bottom:-4px}}
   @media(max-width:960px){.cube{width:150px;height:150px}}
   .cube .face{position:absolute;inset:0;border:1px solid rgba(255,255,255,.42);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:52px;letter-spacing:-2px;color:#fff;background:linear-gradient(140deg,rgba(145,28,237,.88),rgba(24,104,242,.78));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 46px rgba(255,255,255,.10),inset 0 -30px 50px rgba(0,0,0,.22);backdrop-filter:blur(2px)}
   .cube .face::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 22% 12%,rgba(255,255,255,.30),transparent 52%);pointer-events:none}
@@ -162,7 +167,6 @@
   .cube .f-front{transform:translateZ(95px)}
   .cube .f-back{transform:rotateY(180deg) translateZ(95px);background:linear-gradient(140deg,rgba(20,198,203,.78),rgba(123,66,188,.84))}
   .cube .f-right{transform:rotateY(90deg) translateZ(95px);background:linear-gradient(140deg,rgba(24,104,242,.84),rgba(20,198,203,.72))}
-  .cube .f-right img{opacity:.92}
   .cube .f-left{transform:rotateY(-90deg) translateZ(95px);background:linear-gradient(140deg,rgba(123,66,188,.88),rgba(242,76,83,.55))}
   .cube .f-top{transform:rotateX(90deg) translateZ(95px);background:linear-gradient(140deg,rgba(255,207,37,.55),rgba(145,28,237,.72))}
   .cube .f-bottom{transform:rotateX(-90deg) translateZ(95px);background:linear-gradient(140deg,rgba(0,202,142,.5),rgba(24,104,242,.72))}
@@ -171,16 +175,9 @@
     .cube .f-right{transform:rotateY(90deg) translateZ(75px)}.cube .f-left{transform:rotateY(-90deg) translateZ(75px)}
     .cube .f-top{transform:rotateX(90deg) translateZ(75px)}.cube .f-bottom{transform:rotateX(-90deg) translateZ(75px)}
   }
-  @keyframes cubeSpin{
-    0%{transform:rotateX(-18deg) rotateY(0deg) translateY(0)}
-    25%{transform:rotateX(-15deg) rotateY(90deg) translateY(-7px)}
-    50%{transform:rotateX(-19deg) rotateY(180deg) translateY(-12px)}
-    75%{transform:rotateX(-15deg) rotateY(270deg) translateY(-7px)}
-    100%{transform:rotateX(-18deg) rotateY(360deg) translateY(0)}
-  }
-  .cube-shadow{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:250px;height:38px;border-radius:50%;background:radial-gradient(ellipse,rgba(145,28,237,.45),rgba(24,104,242,.16) 55%,transparent 72%);animation:shadowPulse 5.5s ease-in-out infinite}
+  .cube-shadow{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:250px;height:38px;border-radius:50%;background:radial-gradient(ellipse,rgba(145,28,237,.45),rgba(24,104,242,.16) 55%,transparent 72%);animation:shadowPulse 5.5s ease-in-out infinite;pointer-events:none}
   @keyframes shadowPulse{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.8}50%{transform:translateX(-50%) scaleX(.82);opacity:.5}}
-  .mini{position:absolute;border-radius:10px;border:1px solid var(--hairline);background:var(--surface-1);padding:10px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:9px;animation:floaty 5.5s ease-in-out infinite}
+  .mini{position:absolute;border-radius:10px;border:1px solid var(--hairline);background:var(--surface-1);padding:10px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:9px;animation:floaty 5.5s ease-in-out infinite;pointer-events:none}
   .mini .dot{width:9px;height:9px;border-radius:3px;flex:0 0 9px}
   .mini-1{top:26px;left:2%}
   .mini-2{bottom:44px;right:0;animation-delay:-2s}
@@ -320,7 +317,7 @@
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
     html{scroll-behavior:auto}
     .rv{opacity:1;transform:none}
-    .cube{animation:none;transform:rotateX(-18deg) rotateY(-24deg)}
+    .cube{transform:rotateX(-18deg) rotateY(-28deg)}
   }
 </style>
 </head>
@@ -366,8 +363,7 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <span class="pill rv in"><span class="pulse"></span> Creative · Design · AI tools</span>
-        <h1 class="display-xl rv in rv-d1">Build it<br /><span class="grad-text">beautifully right.</span></h1>
+        <h1 class="display-xl rv in rv-d1" style="margin-top:0">Build it<br /><span class="grad-text">beautifully right.</span></h1>
         <p class="lead rv in rv-d2">I&rsquo;m Siyam Xe — a creative individual with strong design skills and an eye for aesthetics. I build web tools and sites, and create short-form video with AI tools and emerging technology.</p>
         <div class="hero-ctas rv in rv-d3">
           <a class="btn btn-primary" href="#work">See selected work</a>
@@ -379,18 +375,19 @@
           <span class="pill"><b>5</b> languages on Resize PNG</span>
         </div>
       </div>
-      <div class="cube-stage rv in rv-d2" id="cubeStage" aria-hidden="true">
+      <div class="cube-stage rv in rv-d2" id="cubeStage" aria-hidden="true" title="Drag to rotate">
         <div class="cube-tilt" id="cubeTilt">
-          <div class="cube">
+          <div class="cube" id="cube">
             <div class="face f-front"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NTAiIGhlaWdodD0iMjI2IiB2aWV3Qm94PSIwIDAgNDUwIDIyNiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTaXlhbSBYZSI+Cjx0aXRsZT5TaXlhbSBYZTwvdGl0bGU+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYsLTk3KSI+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMTAzKSI+PGcgaWQ9InhlLW1hcmsiPgo8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMjc4LDU3IEwzMjQsMTAgTDQzMiwxMCBMMzg2LDU3IFoiLz4KPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTIxMy42LDEyNS41IEwyNTMuNiw5MC41IEwzOTQsOTAuNSBMMzQ4LDEzMC41IEwyNTUuNiwxMzAuNSBaIi8+CjxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0xNzgsMTU2IEwyMDYsMTMzIEwyNjEsMTY0IEw0MzYsMTY0IEwzODIsMjE0IEwyNDUsMjE0IEwxNzgsMTU2IFoiLz4KPHBhdGggZmlsbD0iIzA0QTJBMSIgZD0iTTYsMTIgTDk4LDEyIEwxNzAsNzIgTDIzOCwxNCBDMjU1LDggMjcwLDAgMjkyLDAgTDQzOCwwIEw0MzIsMTAgTDMzMiwxMCBMMTA0LDIwNiBROTIsMjE0IDc4LDIxNCBMMCwyMTQgTDEyNCwxMDggWiIvPgo8L2c+PC9nPgo8L2c+Cjwvc3ZnPgo=" alt="" /></div>
             <div class="face f-back"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NTAiIGhlaWdodD0iMjI2IiB2aWV3Qm94PSIwIDAgNDUwIDIyNiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTaXlhbSBYZSI+Cjx0aXRsZT5TaXlhbSBYZTwvdGl0bGU+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYsLTk3KSI+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMTAzKSI+PGcgaWQ9InhlLW1hcmsiPgo8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMjc4LDU3IEwzMjQsMTAgTDQzMiwxMCBMMzg2LDU3IFoiLz4KPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTIxMy42LDEyNS41IEwyNTMuNiw5MC41IEwzOTQsOTAuNSBMMzQ4LDEzMC41IEwyNTUuNiwxMzAuNSBaIi8+CjxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0xNzgsMTU2IEwyMDYsMTMzIEwyNjEsMTY0IEw0MzYsMTY0IEwzODIsMjE0IEwyNDUsMjE0IEwxNzgsMTU2IFoiLz4KPHBhdGggZmlsbD0iIzA0QTJBMSIgZD0iTTYsMTIgTDk4LDEyIEwxNzAsNzIgTDIzOCwxNCBDMjU1LDggMjcwLDAgMjkyLDAgTDQzOCwwIEw0MzIsMTAgTDMzMiwxMCBMMTA0LDIwNiBROTIsMjE0IDc4LDIxNCBMMCwyMTQgTDEyNCwxMDggWiIvPgo8L2c+PC9nPgo8L2c+Cjwvc3ZnPgo=" alt="" /></div>
-            <div class="face f-right"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NTAiIGhlaWdodD0iMjI2IiB2aWV3Qm94PSIwIDAgNDUwIDIyNiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTaXlhbSBYZSI+Cjx0aXRsZT5TaXlhbSBYZTwvdGl0bGU+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYsLTk3KSI+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMTAzKSI+PGcgaWQ9InhlLW1hcmsiPgo8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMjc4LDU3IEwzMjQsMTAgTDQzMiwxMCBMMzg2LDU3IFoiLz4KPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTIxMy42LDEyNS41IEwyNTMuNiw5MC41IEwzOTQsOTAuNSBMMzQ4LDEzMC41IEwyNTUuNiwxMzAuNSBaIi8+CjxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0xNzgsMTU2IEwyMDYsMTMzIEwyNjEsMTY0IEw0MzYsMTY0IEwzODIsMjE0IEwyNDUsMjE0IEwxNzgsMTU2IFoiLz4KPHBhdGggZmlsbD0iIzA0QTJBMSIgZD0iTTYsMTIgTDk4LDEyIEwxNzAsNzIgTDIzOCwxNCBDMjU1LDggMjcwLDAgMjkyLDAgTDQzOCwwIEw0MzIsMTAgTDMzMiwxMCBMMTA0LDIwNiBROTIsMjE0IDc4LDIxNCBMMCwyMTQgTDEyNCwxMDggWiIvPgo8L2c+PC9nPgo8L2c+Cjwvc3ZnPgo=" alt="" /></div>
+            <div class="face f-right"></div>
             <div class="face f-left"></div>
             <div class="face f-top"></div>
             <div class="face f-bottom"></div>
           </div>
         </div>
         <div class="cube-shadow"></div>
+        <div class="cube-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 12H3m0 0 3-3M3 12l3 3M16 12h5m0 0-3-3m3 3-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag to rotate</div>
         <div class="mini mini-1"><span class="dot" style="background:var(--vagrant)"></span>Web tools</div>
         <div class="mini mini-2"><span class="dot" style="background:var(--consul)"></span>Video edits</div>
         <div class="mini mini-3"><span class="dot" style="background:var(--terraform-bright)"></span>AI creation</div>
@@ -702,17 +699,115 @@
     rvEls.forEach(function(el){ el.classList.add("in"); });
   }
 
-  /* cube pointer tilt */
+  /* cube: auto-rotate + drag to rotate with the cursor / touch */
   var stage = document.getElementById("cubeStage");
-  var tilt = document.getElementById("cubeTilt");
-  if (stage && tilt && !reduce && window.matchMedia("(pointer: fine)").matches) {
-    stage.addEventListener("pointermove", function(e){
-      var r = stage.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      tilt.style.transform = "rotateY(" + (x * 22) + "deg) rotateX(" + (-y * 18) + "deg)";
+  var cube = document.getElementById("cube");
+  if (stage && cube) {
+    var DEFAULT_X = -18;
+    var DEFAULT_Y = -28;
+    var rotX = DEFAULT_X;
+    var rotY = DEFAULT_Y;
+    var velX = 0;
+    var velY = 0;
+    var dragging = false;
+    var lastRelease = 0;
+    var lastX = 0;
+    var lastY = 0;
+    var lastMoveT = 0;
+    var AUTO_DEG_PER_MS = 360 / 22000; /* one full turn in 22s, as before */
+
+    function clampX(v){ return Math.max(-72, Math.min(72, v)); }
+    function applyCube(floatY){
+      cube.style.transform = "translateY(" + (floatY || 0).toFixed(2) + "px) rotateX(" + rotX.toFixed(2) + "deg) rotateY(" + rotY.toFixed(2) + "deg)";
+    }
+    applyCube(0);
+
+    stage.addEventListener("pointerdown", function(e){
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastMoveT = performance.now();
+      velX = 0; velY = 0;
+      stage.classList.add("dragging");
+      stage.classList.add("has-dragged");
+      if (stage.setPointerCapture) {
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
     });
-    stage.addEventListener("pointerleave", function(){ tilt.style.transform = ""; });
+    stage.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      var now = performance.now();
+      var dt = Math.max(1, now - lastMoveT);
+      var dx = e.clientX - lastX;
+      var dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastMoveT = now;
+      var dY = dx * 0.55;
+      var dX = -dy * 0.45;
+      rotY += dY;
+      rotX = clampX(rotX + dX);
+      /* velocity in degrees per frame (~16.7ms), smoothed, for flick inertia */
+      velY = velY * 0.65 + (dY / dt * 16.7) * 0.35;
+      velX = velX * 0.65 + (dX / dt * 16.7) * 0.35;
+      if (reduce) applyCube(0);
+    });
+    function endDrag(e){
+      if (!dragging) return;
+      dragging = false;
+      lastRelease = performance.now();
+      stage.classList.remove("dragging");
+      if (reduce) {
+        /* no animation under reduced motion: settle straight back to the default pose */
+        velX = 0; velY = 0;
+        rotX = DEFAULT_X;
+        rotY = DEFAULT_Y;
+        applyCube(0);
+      }
+      if (e && e.pointerId != null && stage.releasePointerCapture) {
+        try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+    /* stop a drag image / text selection starting from the cube */
+    stage.addEventListener("dragstart", function(e){ e.preventDefault(); });
+
+    if (!reduce) {
+      var lastFrame = performance.now();
+      (function spin(now){
+        var dt = Math.min(64, now - lastFrame);
+        lastFrame = now;
+        if (!dragging) {
+          var frameScale = dt / 16.7;
+          /* Default rotation is always running underneath: a slow Y spin
+             at the default tilt. A flick adds extra velocity on top of it,
+             which decays smoothly back to zero so the cube eases back into
+             the default spin instead of stopping or reversing abruptly —
+             even if the flick was backwards. */
+          rotY += AUTO_DEG_PER_MS * dt + velY * frameScale;
+          rotX = clampX(rotX + velX * frameScale);
+          var decay = Math.pow(0.94, frameScale);
+          velY *= decay;
+          velX *= decay;
+          if (Math.abs(velY) < 0.01) velY = 0;
+          if (Math.abs(velX) < 0.01) velX = 0;
+          /* Once the flick has mostly settled, glide the tilt back to the
+             default angle so the cube ends up rotating the default way
+             again, whatever angle it was left at. */
+          var settled = Math.abs(velX) < 0.35;
+          var rested = lastRelease === 0 || (now - lastRelease) > 250;
+          if (settled && rested && rotX !== DEFAULT_X) {
+            var easeF = 1 - Math.exp(-dt / 280);
+            rotX += (DEFAULT_X - rotX) * easeF;
+            if (Math.abs(DEFAULT_X - rotX) < 0.05) rotX = DEFAULT_X;
+          }
+        }
+        applyCube(Math.sin(now / 1400) * 7);
+        requestAnimationFrame(spin);
+      })(performance.now());
+    }
   }
 
   /* typewriter code window */
