@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1830" height="420" viewBox="0 0 1830 420">
+<title>SIYAM XE logo - precise vector</title>
+<g id="siyam-xe-logo">
+<g transform="translate(0,103)"><g id="xe-mark">
+<path id="e-bar-top" fill="#FFFFFF" d="M278,57 L324,10 L432,10 L386,57 Z"/>
+<path id="e-bar-middle" fill="#FFFFFF" d="M213.6,125.5 L253.6,90.5 L394,90.5 L348,130.5 L255.6,130.5 Z"/>
+<path id="e-bar-bottom" fill="#FFFFFF" d="M178,156 L206,133 L261,164 L436,164 L382,214 L245,214 L178,156 Z"/>
+<path id="x-teal" fill="#04A2A1" d="M6,12 L98,12 L170,72 L238,14 C255,8 270,0 292,0 L438,0 L432,10 L332,10 L104,206 Q92,214 78,214 L0,214 L124,108 Z"/>
+</g></g>
+<path id="divider" fill="#FFFFFF" d="M600,108 L605,108 L605,312 L600,312 Z"/>
+<g transform="translate(690,175)"><g id="wordmark">
+<path id="letter-s" fill="#FFFFFF" d="M24,0 H59 V13 H24 C16.9,13 13,16.5 13,20.75 C13,25 16.9,28.5 24,28.5 H39 C52.3,28.5 63,37.8 63,49.25 C63,60.7 52.3,70 39,70 H2 V57 H39 C45.1,57 50,53.5 50,49.25 C50,45 45.1,41.5 39,41.5 H24 C10.7,41.5 0,32.2 0,20.75 C0,9.3 10.7,0 24,0 Z"/>
+<path id="letter-i" fill="#FFFFFF" d="M95,0 L108,0 L108,70 L95,70 Z"/>
+<path id="letter-y" fill="#FFFFFF" transform="translate(140,0)" d="M0,0 L16,0 L36.5,26 L57,0 L73,0 L43,38 L43,70 L30,70 L30,38 Z"/>
+<path id="letter-a" fill="#FFFFFF" transform="translate(237,0)" d="M0,70 L38,0 L48,0 L85,70 L71,70 L42.5,20 L14,70 Z"/>
+<path id="letter-m" fill="#FFFFFF" transform="translate(345,0)" d="M0,70 L0,0 L13,0 L40,40 L67,0 L80,0 L80,70 L67,70 L67,25 L40,55 L13,25 L13,70 Z"/>
+<g id="letter-x" fill="#04A2A1" transform="translate(489,0)"><path d="M0,0 L14,0 L73,70 L57,70 Z"/><path d="M59,0 L73,0 L16,70 L0,70 Z"/></g>
+<path id="letter-e" fill="#04A2A1" transform="translate(594,0)" d="M0,0 L62,0 L62,13 L14,13 L14,28.5 L53,28.5 L53,41.5 L14,41.5 L14,57 L62,57 L62,70 L0,70 Z"/>
+</g></g>
+<g id="app-icon"><rect x="1470" y="30" width="360" height="360" rx="72" fill="#0C1017"/>
+<g transform="translate(1500,137) scale(0.681818)"><g id="xe-mark-icon">
+<path id="e-bar-top" fill="#FFFFFF" d="M278,57 L324,10 L432,10 L386,57 Z"/>
+<path id="e-bar-middle" fill="#FFFFFF" d="M213.6,125.5 L253.6,90.5 L394,90.5 L348,130.5 L255.6,130.5 Z"/>
+<path id="e-bar-bottom" fill="#FFFFFF" d="M178,156 L206,133 L261,164 L436,164 L382,214 L245,214 L178,156 Z"/>
+<path id="x-teal" fill="#04A2A1" d="M6,12 L98,12 L170,72 L238,14 C255,8 270,0 292,0 L438,0 L432,10 L332,10 L104,206 Q92,214 78,214 L0,214 L124,108 Z"/>
+</g></g></g>
+</g>
+</svg>
